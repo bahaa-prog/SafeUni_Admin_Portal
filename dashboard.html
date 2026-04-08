@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SafeUni | لوحة الإدارة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar flex flex-col">
+    <!-- Logo -->
+    <div class="px-5 py-5 border-b border-gray-100">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-purple-700 rounded-lg flex items-center justify-center">
+          <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <span class="font-black text-purple-700 text-base">SafeUni | أمان الجامعة</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 py-4 overflow-y-auto">
+      <p class="text-xs text-gray-400 font-semibold px-6 mb-2">القائمة الرئيسية</p>
+      <div class="nav-item active" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        الرئيسية
+      </div>
+      <div class="nav-item" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        البلاغات الطارئة
+        <span id="urgentBadge" class="hidden mr-auto bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-full"></span>
+      </div>
+      <div class="nav-item" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        الإسعاف
+      </div>
+      <div class="nav-item" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Check-in Alerts
+        <span id="checkinBadge" class="hidden mr-auto bg-red-100 text-red-600 text-xs font-bold px-2 py-0.5 rounded-full"></span>
+      </div>
+      <div class="nav-item" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        المساعدة العامة
+      </div>
+      <div class="nav-item" onclick="setNav(this)">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        التنبيهات
+      </div>
+    </nav>
+
+    <!-- Server status -->
+    <div class="px-5 py-4 border-t border-gray-100">
+      <p class="text-xs text-gray-400 mb-2">نظام الاستجابة الفورية</p>
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-green-500 live-dot"></div>
+        <span class="text-xs font-bold text-green-600">متصل بالخادم</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Top Bar ── -->
+  <header class="topbar flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <button class="text-gray-500 hover:text-gray-700">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <!-- Admin info -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-purple-200 flex items-center justify-center font-bold text-purple-700 text-sm">م</div>
+        <div>
+          <p class="text-xs text-gray-400 leading-none">مستجيب أول</p>
+          <p class="text-sm font-bold text-gray-800">أحمد بن فهد</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+      <svg width="16" height="16" fill="none" stroke="#9CA3AF" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input type="text" placeholder="البحث عن بلاغ أو مستخدم..."/>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <!-- Notification -->
+      <div class="relative cursor-pointer">
+        <svg width="22" height="22" fill="none" stroke="#6B7280" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+        <div id="notifDot" class="hidden absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></div>
+      </div>
+      <!-- Logout -->
+      <button onclick="adminLogout()" class="text-sm text-gray-400 hover:text-red-500 font-semibold transition">خروج</button>
+    </div>
+  </header>
+
+  <!-- ── Main Content ── -->
+  <main class="main-content">
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-4 gap-4 mb-6">
+      <!-- Critical -->
+      <div class="stat-card stat-card-red">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center">
+            <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <span class="badge badge-urgent text-xs">حرج</span>
+        </div>
+        <p class="text-red-700 text-sm font-semibold mb-1">بلاغات حرجة</p>
+        <p id="statCritical" class="text-red-700 text-4xl font-black">00</p>
+      </div>
+      <!-- New -->
+      <div class="stat-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+            <svg width="18" height="18" fill="none" stroke="#7C3AED" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <span class="text-xs text-green-600 font-bold bg-green-50 px-2 py-0.5 rounded-full">+جديد</span>
+        </div>
+        <p class="text-gray-500 text-sm font-semibold mb-1">بلاغات جديدة</p>
+        <p id="statNew" class="text-gray-800 text-4xl font-black">00</p>
+      </div>
+      <!-- Pending -->
+      <div class="stat-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center">
+            <svg width="18" height="18" fill="none" stroke="#EA580C" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs text-orange-500 font-bold bg-orange-50 px-2 py-0.5 rounded-full">ثابت</span>
+        </div>
+        <p class="text-gray-500 text-sm font-semibold mb-1">قيد المتابعة</p>
+        <p id="statPending" class="text-gray-800 text-4xl font-black">00</p>
+      </div>
+      <!-- Closed -->
+      <div class="stat-card">
+        <div class="flex items-start justify-between mb-4">
+          <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+            <svg width="18" height="18" fill="none" stroke="#16A34A" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <span class="text-xs text-green-600 font-bold bg-green-50 px-2 py-0.5 rounded-full">إنجاز</span>
+        </div>
+        <p class="text-gray-500 text-sm font-semibold mb-1">أغلق اليوم</p>
+        <p id="statClosed" class="text-gray-800 text-4xl font-black">00</p>
+      </div>
+    </div>
+
+    <!-- Bottom Row -->
+    <div class="grid grid-cols-5 gap-4">
+
+      <!-- Left col: Map + Broadcast -->
+      <div class="col-span-2 flex flex-col gap-4">
+        <!-- Map -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="flex items-center justify-between px-5 py-4">
+            <span class="text-xs bg-gray-100 text-gray-600 font-semibold px-3 py-1 rounded-full">4 فرق في الموقع</span>
+            <h3 class="font-bold text-gray-800 text-sm">خريطة الموقع النشطة</h3>
+          </div>
+          <div class="map-placeholder mx-4 mb-4">
+            <div class="text-white text-opacity-30 text-6xl font-black opacity-10 select-none">MAP</div>
+            <!-- Dots -->
+            <div class="map-dot" style="top:40%;left:30%"></div>
+            <div class="map-dot-blue" style="top:25%;left:55%"></div>
+            <div class="map-dot-blue" style="top:60%;left:65%"></div>
+            <div class="map-dot" style="top:70%;left:20%"></div>
+          </div>
+          <div class="mx-4 mb-4 bg-gray-800 bg-opacity-90 rounded-xl px-4 py-2 flex items-center gap-2">
+            <div class="w-2 h-2 bg-red-500 rounded-full live-dot"></div>
+            <span class="text-white text-xs font-semibold">بلاغ نشط: مبنى الهندسة - غرفة 402</span>
+          </div>
+        </div>
+
+        <!-- Broadcast -->
+        <div class="broadcast-card">
+          <h3 class="font-black text-lg mb-2">إطلاق تنبيه عام</h3>
+          <p class="text-purple-200 text-sm mb-5 leading-relaxed">سيتم إرسال إشعار فوري لجميع الطلاب والموظفين في المنطقة المحددة.</p>
+          <button class="w-full bg-white text-purple-700 font-bold py-3 rounded-xl text-sm hover:bg-purple-50 transition">
+            إرسال تنبيه عاجل
+          </button>
+        </div>
+      </div>
+
+      <!-- Right col: Requests -->
+      <div class="col-span-3 bg-white rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+        <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+          <button onclick="showAll()" class="text-xs text-purple-600 font-bold hover:underline">عرض الكل</button>
+          <div>
+            <h3 class="font-black text-gray-800 text-base">البلاغات الأخيرة</h3>
+            <p class="text-xs text-gray-400">تحديث فوري كل 30 ثانية</p>
+          </div>
+        </div>
+        <div id="requestsList" class="requests-scroll flex-1 p-4 space-y-3">
+          <div class="text-center py-12 text-gray-400">
+            <svg class="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>
+            <p class="text-sm font-semibold">لا توجد بلاغات بعد</p>
+            <p class="text-xs mt-1">ستظهر الطلبات هنا فور إرسالها من التطبيق</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Check-in Alerts Panel -->
+    <div class="mt-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+      <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 rounded-full bg-green-500 live-dot"></div>
+          <span class="text-xs text-gray-400">مزامنة فورية</span>
+        </div>
+        <div>
+          <h3 class="font-black text-gray-800 text-base text-right">جلسات Check-in النشطة</h3>
+          <p class="text-xs text-gray-400 text-right">تنبيه تلقائي عند انتهاء المدة دون استجابة</p>
+        </div>
+      </div>
+      <div id="checkinList" class="p-4 grid grid-cols-3 gap-3">
+        <p class="text-xs text-gray-400 text-center py-4 col-span-3">لا توجد جلسات نشطة</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Detail Drawer Overlay ── -->
+  <div id="detailOverlay" class="hidden fixed inset-0 z-50 flex" onclick="closeModal()">
+    <div class="flex-1 bg-black bg-opacity-40 backdrop-blur-sm"></div>
+    <div id="detailPanel"
+         class="w-[420px] bg-white h-full shadow-2xl overflow-y-auto flex-shrink-0"
+         onclick="event.stopPropagation()">
+      <!-- injected by JS -->
+    </div>
+  </div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getAuth, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getFirestore, collection, onSnapshot, doc, updateDoc, query, orderBy, where, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const app  = initializeApp({
+    apiKey: "AIzaSyBXh9XaDNG8R2eQh6NaNrzk4NyN2uABdUw",
+    authDomain: "safe-uni.firebaseapp.com",
+    projectId: "safe-uni",
+    storageBucket: "safe-uni.firebasestorage.app",
+    messagingSenderId: "612809378262",
+    appId: "1:612809378262:web:98472e8e2eb3058ca9fc77"
+  });
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
+  let allRequests = [];
+  let allCheckins = [];
+  let detailCountdownInterval = null;
+
+  // Guard: redirect to login if not authenticated
+  onAuthStateChanged(auth, user => {
+    if (!user) window.location.href = 'login.html';
+    else { listenRequests(); listenCheckins(); }
+  });
+
+  window.adminLogout = () => signOut(auth).then(() => { window.location.href = 'login.html'; });
+
+  // ── Real-time listener ──────────────────────────
+  function listenRequests() {
+    const q = query(collection(db, 'requests'), orderBy('submittedAt', 'desc'));
+    onSnapshot(q, snap => {
+      allRequests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateStats();
+      renderRequests(allRequests);
+      updateNotif();
+    });
+  }
+
+  // ── Check-in listener ──────────────────────────
+  function listenCheckins() {
+    const q = query(
+      collection(db, 'checkin_sessions'),
+      where('status', 'in', ['active', 'timeout'])
+    );
+    onSnapshot(q, snap => {
+      allCheckins = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => {
+          const ta = a.startedAt?.toMillis?.() ?? 0;
+          const tb = b.startedAt?.toMillis?.() ?? 0;
+          return tb - ta; // newest first
+        });
+      renderCheckins();
+      updateCheckinBadge();
+    });
+  }
+
+  function updateCheckinBadge() {
+    const timeouts = allCheckins.filter(c => c.status === 'timeout').length;
+    const badge = document.getElementById('checkinBadge');
+    if (timeouts > 0) { badge.textContent = timeouts; badge.classList.remove('hidden'); }
+    else { badge.classList.add('hidden'); }
+  }
+
+  function renderCheckins() {
+    const el = document.getElementById('checkinList');
+    if (allCheckins.length === 0) {
+      el.innerHTML = `<p class="text-xs text-gray-400 text-center py-4">لا توجد جلسات نشطة</p>`;
+      return;
+    }
+    el.innerHTML = allCheckins.map(c => {
+      const isTimeout = c.status === 'timeout';
+      const started = c.startedAt?.toDate ? c.startedAt.toDate() : new Date();
+      return `
+      <div class="flex items-center gap-3 p-3 rounded-xl border cursor-pointer hover:shadow-md transition-shadow ${isTimeout ? 'border-red-200 bg-red-50' : 'border-gray-100 bg-white'}"
+           onclick="openCheckin('${c.id}')">
+        <div class="w-9 h-9 rounded-full ${isTimeout ? 'bg-red-100' : 'bg-green-100'} flex items-center justify-center flex-shrink-0">
+          <svg width="16" height="16" fill="none" stroke="${isTimeout ? '#DC2626' : '#16A34A'}" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-bold text-gray-800 truncate">${c.studentName || '—'}</p>
+          <p class="text-xs text-gray-500">${c.reason} · ${c.location}</p>
+          <p class="text-xs ${isTimeout ? 'text-red-600 font-bold' : 'text-gray-400'}">${isTimeout ? 'انتهت المدة — لم يستجب' : 'نشط · ' + c.durationMinutes + ' دقيقة'}</p>
+        </div>
+        <span class="text-xs px-2 py-1 rounded-full font-bold ${isTimeout ? 'bg-red-100 text-red-700' : 'bg-green-100 text-green-700'}">
+          ${isTimeout ? 'تنبيه' : 'نشط'}
+        </span>
+      </div>`;
+    }).join('');
+  }
+
+  // ── Stats ───────────────────────────────────────
+  function updateStats() {
+    const emergency = allRequests.filter(r => r.type === 'emergency').length;
+    const pending   = allRequests.filter(r => r.status === 'قيد المعالجة').length;
+    const closed    = allRequests.filter(r => r.status === 'تم الإغلاق').length;
+    const newToday  = allRequests.filter(r => {
+      if (!r.submittedAt) return false;
+      const d = r.submittedAt.toDate ? r.submittedAt.toDate() : new Date(r.submittedAt);
+      return new Date().toDateString() === d.toDateString();
+    }).length;
+
+    document.getElementById('statCritical').textContent = pad(emergency);
+    document.getElementById('statNew').textContent      = pad(newToday);
+    document.getElementById('statPending').textContent  = pad(pending);
+    document.getElementById('statClosed').textContent   = pad(closed);
+
+    const ub = document.getElementById('urgentBadge');
+    if (emergency > 0) { ub.textContent = emergency; ub.classList.remove('hidden'); }
+    else { ub.classList.add('hidden'); }
+  }
+
+  function updateNotif() {
+    const dot = document.getElementById('notifDot');
+    const hasPending = allRequests.some(r => r.status === 'قيد المعالجة');
+    hasPending ? dot.classList.remove('hidden') : dot.classList.add('hidden');
+  }
+
+  // ── Render requests ─────────────────────────────
+  function renderRequests(list) {
+    const el = document.getElementById('requestsList');
+    if (list.length === 0) {
+      el.innerHTML = `<div class="text-center py-12 text-gray-400">
+        <p class="text-sm font-semibold">لا توجد بلاغات بعد</p>
+        <p class="text-xs mt-1">ستظهر الطلبات هنا فور إرسالها من التطبيق</p>
+      </div>`; return;
+    }
+    el.innerHTML = list.map(r => `
+      <div class="req-card flex items-start gap-4 cursor-pointer hover:shadow-md transition-shadow"
+           onclick="openRequest('${r.id}')">
+        <div class="icon-box ${iconBg(r.type)}">
+          ${iconSvg(r.type)}
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-left">
+              <span class="badge ${r.status === 'قيد المعالجة' ? 'badge-pending' : 'badge-closed'}">${r.status}</span>
+            </div>
+            <div>
+              <p class="font-bold text-gray-800 text-sm text-right">${r.title}</p>
+              <p class="text-gray-500 text-xs mt-0.5 text-right truncate max-w-xs">${r.subtitle}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between mt-3">
+            <div class="flex items-center gap-3">
+              ${r.status === 'قيد المعالجة' ? `
+                <button onclick="event.stopPropagation(); closeReq('${r.id}')"
+                  class="text-xs bg-green-600 text-white px-3 py-1.5 rounded-lg font-semibold hover:bg-green-700 transition">
+                  إغلاق الطلب
+                </button>` : `<span class="text-xs text-gray-400 font-semibold">✓ مغلق</span>`}
+            </div>
+            <div class="flex items-center gap-3 text-xs text-gray-400">
+              <span class="flex items-center gap-1">
+                <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                ${r.studentName || '—'}
+              </span>
+              <span>${formatTime(r.submittedAt)}</span>
+              <span class="text-purple-600 font-mono font-semibold">${r.requestId || ''}</span>
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  window.showAll = () => renderRequests(allRequests);
+
+  window.closeReq = async (id) => {
+    await updateDoc(doc(db, 'requests', id), { status: 'تم الإغلاق' });
+    closeModal();
+  };
+
+  // ── Detail drawer helpers ────────────────────────
+  function typeInfo(type) {
+    if (type === 'emergency') return { bg: 'bg-red-100', text: 'text-red-700', label: 'بلاغ طارئ' };
+    if (type === 'medical')   return { bg: 'bg-green-100', text: 'text-green-700', label: 'طلب طبي' };
+    return { bg: 'bg-orange-100', text: 'text-orange-700', label: 'مساعدة عامة' };
+  }
+
+  function infoRow(label, value) {
+    return `<div class="flex items-center justify-between py-1.5 border-b border-gray-100 last:border-0">
+      <span class="text-sm font-semibold text-gray-800">${value || '—'}</span>
+      <span class="text-xs text-gray-400">${label}</span>
+    </div>`;
+  }
+
+  function drawerHeader(title, subtitle, subtitleColor) {
+    return `<div class="p-6 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white z-10">
+      <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+        <svg width="22" height="22" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="text-right">
+        <h2 class="font-black text-gray-800 text-base">${title}</h2>
+        <span class="text-xs font-semibold ${subtitleColor}">${subtitle}</span>
+      </div>
+    </div>`;
+  }
+
+  // ── Open Request Detail ──────────────────────────
+  window.openRequest = (id) => {
+    const r = allRequests.find(x => x.id === id);
+    if (!r) return;
+    clearInterval(detailCountdownInterval);
+
+    const ti = typeInfo(r.type);
+    const submittedAt = r.submittedAt?.toDate ? r.submittedAt.toDate() : new Date();
+    const isPending = r.status === 'قيد المعالجة';
+
+    const extras = [];
+    if (r.emergencyType)  extras.push(['نوع الطوارئ', r.emergencyType]);
+    if (r.medicalService) extras.push(['الخدمة الطبية', r.medicalService]);
+    if (r.medicalCondition) extras.push(['الحالة الطبية', r.medicalCondition]);
+    if (r.medicalUrgency) extras.push(['مستوى الإلحاح', r.medicalUrgency]);
+    if (r.assistanceType) extras.push(['نوع المساعدة', r.assistanceType]);
+
+    document.getElementById('detailPanel').innerHTML = `
+      ${drawerHeader(r.title, r.requestId || '', 'text-purple-600 font-mono')}
+      <div class="p-6 space-y-5">
+
+        <!-- Type & status badges -->
+        <div class="flex items-center justify-between">
+          <span class="text-xs px-3 py-1.5 rounded-full font-bold ${isPending ? 'bg-orange-100 text-orange-700' : 'bg-green-100 text-green-700'}">${r.status}</span>
+          <span class="text-xs px-3 py-1.5 rounded-full font-bold ${ti.bg} ${ti.text}">${ti.label}</span>
+        </div>
+
+        <!-- Student info -->
+        <div class="bg-gray-50 rounded-2xl p-4">
+          <p class="text-xs font-bold text-gray-400 mb-3">معلومات الطالب / مقدم الطلب</p>
+          ${infoRow('الاسم', r.studentName)}
+          ${infoRow('الرقم الجامعي', r.studentId)}
+          ${infoRow('الكلية', r.college)}
+        </div>
+
+        <!-- Location -->
+        <div class="flex items-center gap-3 bg-purple-50 rounded-2xl p-4">
+          <svg width="18" height="18" fill="none" stroke="#7C3AED" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="text-sm font-semibold text-purple-800">${r.location || '—'}</span>
+        </div>
+
+        ${extras.length > 0 ? `
+        <!-- Extra details -->
+        <div class="bg-gray-50 rounded-2xl p-4">
+          <p class="text-xs font-bold text-gray-400 mb-3">تفاصيل الطلب</p>
+          ${extras.map(([label, val]) => infoRow(label, val)).join('')}
+        </div>` : ''}
+
+        ${r.description ? `
+        <!-- Description -->
+        <div>
+          <p class="text-xs font-bold text-gray-400 mb-2">الوصف</p>
+          <p class="text-sm text-gray-700 bg-gray-50 rounded-2xl p-4 text-right leading-relaxed">${r.description}</p>
+        </div>` : ''}
+
+        <!-- Submitted time -->
+        <p class="text-xs text-gray-400 text-right">
+          <svg class="inline w-3 h-3 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          ${submittedAt.toLocaleString('ar-SA')}
+        </p>
+
+        <!-- Action -->
+        ${isPending
+          ? `<button onclick="closeReq('${r.id}')"
+               class="w-full bg-green-600 text-white font-bold py-3.5 rounded-2xl text-sm hover:bg-green-700 transition">
+               ✓ إغلاق الطلب
+             </button>`
+          : `<div class="w-full bg-gray-100 text-gray-500 font-bold py-3.5 rounded-2xl text-sm text-center">✓ تم الإغلاق</div>`
+        }
+      </div>`;
+
+    document.getElementById('detailOverlay').classList.remove('hidden');
+  };
+
+  // ── Open Check-in Detail ─────────────────────────
+  window.openCheckin = (id) => {
+    const c = allCheckins.find(x => x.id === id);
+    if (!c) return;
+    clearInterval(detailCountdownInterval);
+
+    const isTimeout = c.status === 'timeout';
+    const startedAt = c.startedAt?.toDate ? c.startedAt.toDate() : new Date();
+    const endTime   = startedAt.getTime() + c.durationMinutes * 60 * 1000;
+    const elapsed   = Math.floor((Date.now() - startedAt.getTime()) / 60000);
+    const ringColor = isTimeout ? 'border-red-400 bg-red-50' : 'border-green-400 bg-green-50';
+    const timerTextColor = isTimeout ? 'text-red-600' : 'text-green-600';
+
+    document.getElementById('detailPanel').innerHTML = `
+      ${drawerHeader('تفاصيل جلسة Check-in',
+        isTimeout ? '⚠ انتهت المدة — يحتاج استجابة' : '● الجلسة نشطة',
+        isTimeout ? 'text-red-600' : 'text-green-600')}
+      <div class="p-6 space-y-5">
+
+        <!-- Timer ring -->
+        <div class="flex flex-col items-center py-2">
+          <div class="w-40 h-40 rounded-full border-[10px] ${ringColor} flex flex-col items-center justify-center shadow-inner">
+            <span id="detailTimerText" class="text-3xl font-black ${timerTextColor}">--:--</span>
+            <span class="text-xs text-gray-500 mt-1">${isTimeout ? 'انتهى الوقت' : 'الوقت المتبقي'}</span>
+          </div>
+          <p class="text-xs text-gray-400 mt-3">المدة الكلية: ${c.durationMinutes} دقيقة</p>
+          <p class="text-xs text-gray-400">الوقت المنقضي: ${elapsed} دقيقة</p>
+        </div>
+
+        <!-- Student info -->
+        <div class="bg-gray-50 rounded-2xl p-4">
+          <p class="text-xs font-bold text-gray-400 mb-3">معلومات الطالب</p>
+          ${infoRow('الاسم', c.studentName)}
+          ${infoRow('الرقم الجامعي', c.studentId)}
+          ${infoRow('الكلية', c.college)}
+        </div>
+
+        <!-- Session details -->
+        <div class="bg-gray-50 rounded-2xl p-4">
+          <p class="text-xs font-bold text-gray-400 mb-3">تفاصيل الجلسة</p>
+          ${infoRow('سبب الحضور', c.reason)}
+          ${infoRow('المدة المحددة', c.durationMinutes + ' دقيقة')}
+          ${infoRow('وقت البدء', startedAt.toLocaleTimeString('ar-SA'))}
+          ${infoRow('تاريخ الجلسة', startedAt.toLocaleDateString('ar-SA'))}
+        </div>
+
+        <!-- Location -->
+        <div class="flex items-center gap-3 bg-purple-50 rounded-2xl p-4">
+          <svg width="18" height="18" fill="none" stroke="#7C3AED" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="text-sm font-semibold text-purple-800">${c.location || '—'}</span>
+        </div>
+
+        <!-- Action -->
+        ${isTimeout
+          ? `<button onclick="resolveCheckin('${c.id}')"
+               class="w-full bg-red-600 text-white font-bold py-3.5 rounded-2xl text-sm hover:bg-red-700 transition">
+               ✓ تم الاستجابة — إغلاق التنبيه
+             </button>`
+          : `<button onclick="resolveCheckin('${c.id}')"
+               class="w-full bg-purple-700 text-white font-bold py-3.5 rounded-2xl text-sm hover:bg-purple-800 transition">
+               إنهاء الجلسة يدوياً
+             </button>`
+        }
+      </div>`;
+
+    // Live countdown (only for active sessions)
+    function tick() {
+      const remaining = Math.max(0, endTime - Date.now());
+      const totalSec  = Math.floor(remaining / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      const el = document.getElementById('detailTimerText');
+      if (el) el.textContent = isTimeout ? '00:00'
+        : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    tick();
+    if (!isTimeout) detailCountdownInterval = setInterval(tick, 1000);
+
+    document.getElementById('detailOverlay').classList.remove('hidden');
+  };
+
+  window.resolveCheckin = async (id) => {
+    await updateDoc(doc(db, 'checkin_sessions', id), {
+      status: 'completed',
+      endedAt: serverTimestamp(),
+    });
+    closeModal();
+  };
+
+  window.closeModal = () => {
+    clearInterval(detailCountdownInterval);
+    document.getElementById('detailOverlay').classList.add('hidden');
+  };
+
+  // ── Helpers ─────────────────────────────────────
+  function iconBg(type) {
+    if (type === 'emergency') return 'bg-red-100';
+    if (type === 'medical')   return 'bg-green-100';
+    return 'bg-orange-100';
+  }
+  function iconSvg(type) {
+    if (type === 'emergency') return `<svg width="20" height="20" fill="none" stroke="#DC2626" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    if (type === 'medical')   return `<svg width="20" height="20" fill="none" stroke="#16A34A" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>`;
+    return `<svg width="20" height="20" fill="none" stroke="#D97706" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+  }
+  function formatTime(ts) {
+    if (!ts) return 'الآن';
+    const date = ts.toDate ? ts.toDate() : new Date(ts);
+    const diff  = Math.floor((Date.now() - date) / 60000);
+    if (diff < 1)    return 'الآن';
+    if (diff < 60)   return `منذ ${diff} دقيقة`;
+    if (diff < 1440) return `منذ ${Math.floor(diff/60)} ساعة`;
+    return `منذ ${Math.floor(diff/1440)} يوم`;
+  }
+  function pad(n) { return String(n).padStart(2,'0'); }
+</script>
+
+<script>
+  window.setNav = (el) => {
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    el.classList.add('active');
+  };
+</script>
+
+</body>
+</html>
